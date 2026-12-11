@@ -1,0 +1,149 @@
+{
+  "notice": "sample data — replace with real verified office liquidation listings",
+  "items": [
+    {
+      "id": "oe-01",
+      "title": "Herman Miller Sayl Ergonomic Chairs (Set of 10)",
+      "category": "Chairs & Desks",
+      "condition": "Like New",
+      "city": "Gurgaon",
+      "price": 18500,
+      "unit": "per chair",
+      "qty": 10,
+      "tag": "sample data",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": "oe-02",
+      "title": "Apple MacBook Air M1 (16GB / 256GB)",
+      "category": "Laptops & Tech",
+      "condition": "Good",
+      "city": "Bengaluru",
+      "price": 46000,
+      "unit": "per unit",
+      "qty": 6,
+      "tag": "sample data",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": "oe-03",
+      "title": "Linear 4-Seater Workstation Desk + Pedestals",
+      "category": "Chairs & Desks",
+      "condition": "Good",
+      "city": "Noida",
+      "price": 14500,
+      "unit": "per bay",
+      "qty": 5,
+      "tag": "sample data",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": "oe-04",
+      "title": "Dell UltraSharp 27-inch QHD Monitors",
+      "category": "Laptops & Tech",
+      "condition": "Like New",
+      "city": "Bengaluru",
+      "price": 13500,
+      "unit": "per monitor",
+      "qty": 14,
+      "tag": "sample data",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": "oe-05",
+      "title": "Heavy-Duty Steel Slotted Storage Racks",
+      "category": "Storage & Inventory",
+      "condition": "Good",
+      "city": "Mumbai",
+      "price": 4200,
+      "unit": "per rack",
+      "qty": 12,
+      "tag": "sample data",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": "oe-06",
+      "title": "6-Seater Glass Conference Table + Chairs",
+      "category": "Chairs & Desks",
+      "condition": "Like New",
+      "city": "Pune",
+      "price": 24000,
+      "unit": "complete set",
+      "qty": 1,
+      "tag": "sample data",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": "oe-07",
+      "title": "ThinkPad T14 Gen 2 (i5 / 16GB / 512GB SSD)",
+      "category": "Laptops & Tech",
+      "condition": "Good",
+      "city": "Gurgaon",
+      "price": 29500,
+      "unit": "per unit",
+      "qty": 8,
+      "tag": "sample data",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": "oe-08",
+      "title": "Sealed Corrugated Shipping Boxes (Medium Lot)",
+      "category": "Storage & Inventory",
+      "condition": "Like New",
+      "city": "Mumbai",
+      "price": 6500,
+      "unit": "lot of 250",
+      "qty": 2,
+      "tag": "sample data",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": "oe-09",
+      "title": "Mesh High-Back Task Chairs (Black)",
+      "category": "Chairs & Desks",
+      "condition": "Fair",
+      "city": "Pune",
+      "price": 3200,
+      "unit": "per chair",
+      "qty": 22,
+      "tag": "sample data",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": "oe-10",
+      "title": "Epson EcoTank Office Multifunction Printer",
+      "category": "Laptops & Tech",
+      "condition": "Good",
+      "city": "Noida",
+      "price": 9800,
+      "unit": "per unit",
+      "qty": 2,
+      "tag": "sample data",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": "oe-11",
+      "title": "Lockable 3-Drawer Metal Filing Cabinets",
+      "category": "Storage & Inventory",
+      "condition": "Good",
+      "city": "Gurgaon",
+      "price": 3800,
+      "unit": "per cabinet",
+      "qty": 9,
+      "tag": "sample data",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": "oe-12",
+      "title": "Soundproof 1-Person Call Booth Pod",
+      "category": "Chairs & Desks",
+      "condition": "Like New",
+      "city": "Bengaluru",
+      "price": 58000,
+      "unit": "per pod",
+      "qty": 1,
+      "tag": "sample data",
+      "status": "AVAILABLE"
+    }
+  ]
+}
