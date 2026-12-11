@@ -3,20 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OfficeExit — Office Liquidation Broker Marketplace</title>
+  <title>OfficeExit | Office Liquidation Broker Marketplace</title>
   <meta
     name="description"
-    content="Office band ho raha hai? Saaman bechna humara kaam. List used office chairs, laptops and inventory for commission-only sale."
+    content="Office band ho raha hai? Saaman bechna humara kaam. Commission-only broker marketplace for used office chairs, laptops, and inventory."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand">
@@ -24,116 +26,133 @@
         <span>OfficeExit</span>
       </a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="#how-it-works">How it works</a>
-        <a href="#browse">Browse deals</a>
+        <a href="#how-it-works">Workflow</a>
+        <a href="#browse">Deals</a>
         <a href="#trust">Commission</a>
+        <a href="#faq">FAQ</a>
         <a href="#sell" class="nav-cta">List items</a>
       </nav>
     </div>
   </header>
 
-  <main id="top">
+  <main id="main-content">
     <!-- 1. HERO -->
-    <section class="hero section">
+    <section id="top" class="hero section">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <span class="pill-tag">Zero Inventory Broker · Pay Only When Sold</span>
+          <p class="eyebrow">ZERO INVENTORY BROKER · PAY ONLY WHEN SOLD</p>
           <h1>Office band ho raha hai? Saaman bechna humara kaam.</h1>
           <p class="hero-sub">
-            Used ergonomic chairs, laptops, monitors aur stock ko scrap rate mein mat becho.
-            Photo bhejo, hum list aur promote karte hain &mdash; bike toh sirf <strong class="js-commission-label">10%</strong> commission.
+            Used ergonomic chairs, laptops, monitors aur stock ko scrap rate par mat becho. Photos bhejo, hum promote aur close karte hain. Bikne par sirf <strong class="js-commission-label">10%</strong> commission.
           </p>
+
           <div class="hero-actions">
             <a href="#sell" class="btn btn-primary">List your office items</a>
             <a href="#browse" class="btn btn-secondary">Browse deals</a>
           </div>
 
-          <div class="hero-counters" aria-label="Marketplace highlights">
-            <div class="counter-box">
-              <strong class="js-counter" data-target="12">12</strong>
-              <span>Sample listings live</span>
+          <dl class="hero-metrics" aria-label="Marketplace terms">
+            <div>
+              <dt>Sample Inventory</dt>
+              <dd>12 office lots</dd>
             </div>
-            <div class="counter-box">
-              <strong class="js-commission-label">10%</strong>
-              <span>Broker fee (placeholder)</span>
+            <div>
+              <dt>Broker Commission</dt>
+              <dd class="js-commission-label">10% on sale</dd>
             </div>
-            <div class="counter-box">
-              <strong>Rs 0</strong>
-              <span>Upfront listing fee</span>
+            <div>
+              <dt>Listing Fee</dt>
+              <dd>Rs 0 upfront</dd>
             </div>
-          </div>
+          </dl>
         </div>
 
-        <!-- Animated Drop-in Scene -->
-        <div class="hero-stage" aria-label="Animated office furniture and laptop clearance scene">
-          <div class="stage-card stage-item-1">
-            <div class="stage-tag" id="tag-1">
-              <span class="tag-front">LISTED</span>
-              <span class="tag-back">SOLD</span>
-            </div>
-            <svg viewBox="0 0 80 80" width="64" height="64" aria-hidden="true">
-              <rect x="24" y="14" width="32" height="28" rx="6" fill="#fed7aa" stroke="#df4f1a" stroke-width="3"/>
-              <rect x="20" y="44" width="40" height="9" rx="4" fill="#df4f1a"/>
-              <line x1="40" y1="53" x2="40" y2="66" stroke="#1f2937" stroke-width="4"/>
-              <line x1="26" y1="66" x2="54" y2="66" stroke="#1f2937" stroke-width="4" stroke-linecap="round"/>
-            </svg>
-            <p><strong>Ergonomic Chairs</strong><span>Lot of 10 · Gurgaon</span></p>
+        <!-- Animated Drop-in Liquidation Board -->
+        <aside class="manifest-board" aria-label="Animated office liquidation dispatch board">
+          <div class="manifest-head">
+            <span>CLEARANCE DISPATCH BOARD</span>
+            <span>LIVE SAMPLE</span>
           </div>
 
-          <div class="stage-card stage-item-2">
-            <div class="stage-tag" id="tag-2">
-              <span class="tag-front">LISTED</span>
-              <span class="tag-back">SOLD</span>
+          <div class="stage-list">
+            <div class="stage-row stage-item-1">
+              <svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true">
+                <rect x="18" y="10" width="28" height="22" rx="4" fill="#fed7aa" stroke="#d9480f" stroke-width="2.5"/>
+                <rect x="14" y="34" width="36" height="8" rx="3" fill="#d9480f"/>
+                <line x1="32" y1="42" x2="32" y2="54" stroke="#171513" stroke-width="3"/>
+                <line x1="20" y1="54" x2="44" y2="54" stroke="#171513" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+              <div class="stage-info">
+                <strong>Ergonomic Chairs (Lot of 10)</strong>
+                <span>Gurgaon · Rs 18,500 / chair</span>
+              </div>
+              <div class="stage-tag" id="tag-1">
+                <span class="tag-front">LISTED</span>
+                <span class="tag-back">SOLD</span>
+              </div>
             </div>
-            <svg viewBox="0 0 80 80" width="64" height="64" aria-hidden="true">
-              <rect x="16" y="18" width="48" height="32" rx="4" fill="#ffedd5" stroke="#1f2937" stroke-width="3"/>
-              <path d="M10 54h60l-5 8H15l-5-8z" fill="#df4f1a"/>
-            </svg>
-            <p><strong>Team Laptops</strong><span>MacBooks &amp; ThinkPads</span></p>
-          </div>
 
-          <div class="stage-card stage-item-3">
-            <div class="stage-tag" id="tag-3">
-              <span class="tag-front">LISTED</span>
-              <span class="tag-back">SOLD</span>
+            <div class="stage-row stage-item-2">
+              <svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true">
+                <rect x="12" y="14" width="40" height="26" rx="3" fill="#ffedd5" stroke="#171513" stroke-width="2.5"/>
+                <path d="M6 44h52l-4 7H10l-4-7z" fill="#d9480f"/>
+              </svg>
+              <div class="stage-info">
+                <strong>Team Laptops (6 Units)</strong>
+                <span>Bengaluru · MacBook Air &amp; ThinkPad</span>
+              </div>
+              <div class="stage-tag" id="tag-2">
+                <span class="tag-front">LISTED</span>
+                <span class="tag-back">SOLD</span>
+              </div>
             </div>
-            <svg viewBox="0 0 80 80" width="64" height="64" aria-hidden="true">
-              <rect x="16" y="24" width="48" height="40" rx="5" fill="#fde68a" stroke="#b45309" stroke-width="3"/>
-              <line x1="16" y1="36" x2="64" y2="36" stroke="#b45309" stroke-width="3"/>
-              <rect x="33" y="42" width="14" height="6" rx="2" fill="#df4f1a"/>
-            </svg>
-            <p><strong>Stock &amp; Boxes</strong><span>Racks, printers, inventory</span></p>
+
+            <div class="stage-row stage-item-3">
+              <svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true">
+                <rect x="12" y="18" width="40" height="34" rx="4" fill="#fde68a" stroke="#92400e" stroke-width="2.5"/>
+                <line x1="12" y1="29" x2="52" y2="29" stroke="#92400e" stroke-width="2.5"/>
+                <rect x="26" y="34" width="12" height="5" rx="1.5" fill="#d9480f"/>
+              </svg>
+              <div class="stage-info">
+                <strong>Steel Racks &amp; Stock Boxes</strong>
+                <span>Mumbai · Warehouse clearance</span>
+              </div>
+              <div class="stage-tag" id="tag-3">
+                <span class="tag-front">LISTED</span>
+                <span class="tag-back">SOLD</span>
+              </div>
+            </div>
           </div>
-        </div>
+        </aside>
       </div>
     </section>
 
-    <!-- 2. HOW IT WORKS -->
+    <!-- 2. HOW IT WORKS (Ruled Horizontal Rail) -->
     <section id="how-it-works" class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag">3 Simple Steps</span>
+          <span class="section-tag">3-Step Process</span>
           <h2>How OfficeExit Works</h2>
-          <p>Zero inventory owned by us. You keep your items until a verified buyer locks the deal.</p>
+          <p>Zero inventory owned by us. Saaman aapke office mein rehta hai jab tak buyer deal lock nahi karta.</p>
         </div>
 
-        <div class="steps-3">
-          <article class="step-card reveal">
-            <span class="step-num">01</span>
+        <ol class="steps-rail">
+          <li class="rail-step">
+            <span class="step-num">STEP 01</span>
             <h3>Upload Photos</h3>
-            <p>Apne office chairs, laptops ya boxes ki clear photos aur expected price form mein daalein.</p>
-          </article>
-          <article class="step-card reveal">
-            <span class="step-num">02</span>
+            <p>Apne chairs, laptops ya boxes ki clear photos, quantity aur asking price form mein daalein.</p>
+          </li>
+          <li class="rail-step">
+            <span class="step-num">STEP 02</span>
             <h3>We List &amp; Promote</h3>
-            <p>Hum clean listing banakar startup groups, SME buyers aur local WhatsApp networks mein share karte hain.</p>
-          </article>
-          <article class="step-card reveal">
-            <span class="step-num">03</span>
+            <p>Hum clean listing banakar local startup founders, SMEs aur office buyers tak pahunchate hain.</p>
+          </li>
+          <li class="rail-step">
+            <span class="step-num">STEP 03</span>
             <h3>Sold, You Get Paid</h3>
-            <p>Item bikne par aapko direct payout milta hai minus hamara <strong class="js-commission-label">10%</strong> commission (editable config).</p>
-          </article>
-        </div>
+            <p>Sale hone par aapko payout milta hai minus hamara <strong class="js-commission-label">10%</strong> commission (editable config).</p>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -142,16 +161,16 @@
       <div class="container">
         <div class="browse-head">
           <div>
-            <span class="section-tag">Sample Inventory</span>
+            <span class="section-tag">Live JSON Feed</span>
             <h2>Browse Office Deals <span class="sample-pill">Sample Data</span></h2>
           </div>
           <p class="browse-count" id="results-count">Loading sample listings...</p>
         </div>
 
         <div class="filters-bar" role="search">
-          <div class="filter-field filter-search">
+          <div class="filter-field">
             <label for="search-input">Search items</label>
-            <input type="search" id="search-input" placeholder="Search chair, MacBook, rack, Gurgaon..." />
+            <input type="search" id="search-input" placeholder="Chair, MacBook, rack, Gurgaon..." />
           </div>
           <div class="filter-field">
             <label for="category-filter">Category</label>
@@ -178,7 +197,7 @@
             <select id="price-filter">
               <option value="all">Any Price</option>
               <option value="under-10k">Under Rs 10,000</option>
-              <option value="10k-30k">Rs 10,000 &ndash; 30,000</option>
+              <option value="10k-30k">Rs 10,000 to 30,000</option>
               <option value="above-30k">Above Rs 30,000</option>
             </select>
           </div>
@@ -193,34 +212,34 @@
       <div class="container">
         <div class="seller-wrap">
           <div class="seller-copy">
-            <span class="section-tag">For Closing Offices &amp; Startups</span>
+            <span class="section-tag">Seller Intake</span>
             <h2>List Your Items</h2>
             <p>
-              Photos drag-drop karein aur details bharein. Submit karne par WhatsApp / Email ke liye formatted listing message generate hoga &mdash; koi data server par store nahi hota.
+              Photos drag-drop karein aur lot details bharein. Submit karte hi formatted WhatsApp aur Email draft ready hoga. Koi data store nahi hota.
             </p>
             <ul class="seller-perks">
-              <li>No upfront fee &mdash; <span class="js-commission-label">10%</span> commission only after sale</li>
-              <li>Multi-photo preview right in your browser</li>
-              <li>Single lots or full-floor inventory welcome</li>
+              <li>Upfront listing cost Rs 0; <span class="js-commission-label">10%</span> commission only after sale</li>
+              <li>Instant multi-photo preview right in your browser</li>
+              <li>Single lots or full-floor office closures welcome</li>
             </ul>
           </div>
 
           <form id="seller-form" class="seller-form" novalidate>
             <div class="dropzone" id="photo-dropzone" tabindex="0" role="button" aria-label="Upload item photos by clicking or dragging files">
               <input type="file" id="photo-input" accept="image/*" multiple hidden />
-              <p><strong>Drag &amp; drop photos here</strong> or click to select</p>
-              <span>Preview only in your browser (not uploaded to any server)</span>
+              <p><strong>Drag &amp; drop photos here</strong> or click to browse</p>
+              <span>Preview only in your browser. Files are not uploaded to a server.</span>
             </div>
             <div class="preview-strip" id="photo-previews" aria-live="polite"></div>
 
             <div class="field-row">
               <div class="field">
                 <label for="item-name">Item Name</label>
-                <input type="text" id="item-name" name="itemName" placeholder="e.g. 12 Mesh Office Chairs" required />
+                <input type="text" id="item-name" name="itemName" placeholder="12 Mesh Office Chairs" required />
               </div>
               <div class="field">
                 <label for="item-qty">Quantity</label>
-                <input type="number" id="item-qty" name="qty" min="1" placeholder="e.g. 12" required />
+                <input type="number" id="item-qty" name="qty" min="1" placeholder="12" required />
               </div>
             </div>
 
@@ -235,40 +254,40 @@
               </div>
               <div class="field">
                 <label for="item-price">Asking Price (Rs)</label>
-                <input type="number" id="item-price" name="price" min="1" placeholder="e.g. 36000" required />
+                <input type="number" id="item-price" name="price" min="1" placeholder="36000" required />
               </div>
             </div>
 
             <div class="field">
               <label for="pickup-address">Pickup Address &amp; City</label>
-              <input type="text" id="pickup-address" name="address" placeholder="e.g. Cyber Hub, Sector 24, Gurgaon" required />
+              <input type="text" id="pickup-address" name="address" placeholder="Cyber Hub, Sector 24, Gurgaon" required />
             </div>
 
             <div class="field">
-              <label for="seller-contact">Your Phone / Email</label>
-              <input type="text" id="seller-contact" name="contact" placeholder="e.g. +91 98XXXXXXXX or founder@company.in" required />
+              <label for="seller-contact">Your Phone or Email</label>
+              <input type="text" id="seller-contact" name="contact" placeholder="+91 98XXXXXXXX or founder@company.in" required />
             </div>
 
             <p class="form-error" id="seller-error" role="alert" hidden></p>
 
-            <button type="submit" class="btn btn-primary btn-full">Generate Listing Message &rarr;</button>
+            <button type="submit" class="btn btn-primary btn-full">Generate Listing Message</button>
 
             <div class="seller-success" id="seller-success" hidden>
               <div class="success-head">
                 <svg class="check-svg" viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
-                  <circle cx="18" cy="18" r="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
-                  <path class="check-path" d="M11 18.5l4.5 4.5 9.5-10" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="18" cy="18" r="16" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+                  <path class="check-path" d="M11 18.5l4.5 4.5 9.5-10" fill="none" stroke="#15803d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
                 <div>
-                  <strong>Listing message ready!</strong>
-                  <span>Nothing was stored. Send it via WhatsApp or Email below:</span>
+                  <strong>Listing message generated</strong>
+                  <span>Nothing stored locally. Send via WhatsApp or Email:</span>
                 </div>
               </div>
               <pre id="generated-msg" class="generated-msg"></pre>
               <div class="success-actions">
                 <a id="seller-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Send on WhatsApp</a>
                 <a id="seller-mail-btn" href="#" class="btn btn-secondary">Send via Email</a>
-                <button type="button" id="seller-copy-btn" class="btn btn-ghost">Copy Text</button>
+                <button type="button" id="seller-copy-btn" class="btn btn-ghost">Copy text</button>
               </div>
             </div>
           </form>
@@ -280,36 +299,36 @@
     <section id="trust" class="section">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag">Trust &amp; Transparency</span>
-          <h2>Clear Payouts, Zero Hidden Cuts</h2>
-          <p>Logistics &amp; payment policies below are placeholders to confirm before launch.</p>
+          <span class="section-tag">Trust &amp; Payouts</span>
+          <h2>Clear Commission, Transparent Terms</h2>
+          <p>Logistics and settlement notes below are placeholders to confirm before going live.</p>
         </div>
 
         <div class="trust-grid">
-          <div class="trust-cards">
-            <article class="trust-card reveal">
-              <h3>On-Site Inspection (Placeholder)</h3>
-              <p>High-value lots (laptops/pods) undergo quick physical or live-video condition verification before handover.</p>
-            </article>
-            <article class="trust-card reveal">
-              <h3>Pickup Help (Placeholder)</h3>
-              <p>Buyer arranges tempo/courier pickup, or we connect local moving partners on actuals.</p>
-            </article>
-            <article class="trust-card reveal">
-              <h3>Payment on Delivery (Placeholder)</h3>
-              <p>UPI / bank transfer settled at pickup or delivery handoff before items leave your office.</p>
-            </article>
-          </div>
+          <dl class="policy-list">
+            <div class="policy-row">
+              <dt>On-Site Inspection (Placeholder)</dt>
+              <dd>High-value lots such as laptops and acoustic pods get a quick live video or physical verification before pickup.</dd>
+            </div>
+            <div class="policy-row">
+              <dt>Pickup Help (Placeholder)</dt>
+              <dd>Buyer arranges tempo or courier pickup, or we connect vetted local movers at actual cost.</dd>
+            </div>
+            <div class="policy-row">
+              <dt>Payment on Delivery (Placeholder)</dt>
+              <dd>UPI or bank transfer completes at pickup or delivery handoff before inventory leaves your floor.</dd>
+            </div>
+          </dl>
 
-          <div class="table-card reveal">
+          <div class="table-card">
             <h3>Commission Transparency (<span class="js-commission-label">10%</span>)</h3>
-            <p class="table-note">Calculated live from <code>CONFIG.COMMISSION_PERCENT</code> in <code>app.js</code>.</p>
+            <p class="table-note">Calculated from <code>CONFIG.COMMISSION_PERCENT</code> in <code>app.js</code>.</p>
             <table class="commission-table">
               <thead>
                 <tr>
                   <th>Sale Value</th>
                   <th>Our Fee (<span class="js-commission-label">10%</span>)</th>
-                  <th>You Keep</th>
+                  <th>Seller Payout</th>
                 </tr>
               </thead>
               <tbody id="commission-rows"></tbody>
@@ -322,19 +341,19 @@
     <!-- 6. BULK LOT BANNER -->
     <section class="section section-tight">
       <div class="container">
-        <div class="bulk-banner reveal">
+        <div class="bulk-banner">
           <div>
             <span class="bulk-badge">Whole-Office Clearance</span>
-            <h2>Closing a 20&ndash;200 Seat Office?</h2>
+            <h2>Closing a 20 to 200 Seat Office?</h2>
             <p>Walkthrough video bhejo aur poora inventory ek single bulk lot ke roop mein list karwao.</p>
           </div>
           <a
             href="#"
-            class="btn btn-dark js-bulk-wa"
+            class="btn btn-primary js-bulk-wa"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Request Bulk Clearance &rarr;
+            Request Bulk Clearance
           </a>
         </div>
       </div>
@@ -350,32 +369,32 @@
 
         <div class="faq-list">
           <div class="faq-item">
-            <button class="faq-trigger" aria-expanded="false">
+            <button type="button" class="faq-trigger" aria-expanded="false">
               <span>Kya OfficeExit saaman khud kharidta hai?</span>
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-panel" hidden>
-              <p>Nahi. Hum ek zero-inventory broker marketplace hain. Saaman aapke office mein rehta hai jab tak buyer confirm nahi ho jaata.</p>
+              <p>Nahi. Hum zero-inventory broker marketplace hain. Saaman aapke office mein rehta hai jab tak verified buyer confirm nahi ho jaata.</p>
             </div>
           </div>
 
           <div class="faq-item">
-            <button class="faq-trigger" aria-expanded="false">
+            <button type="button" class="faq-trigger" aria-expanded="false">
               <span>Commission kab dena hota hai?</span>
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-panel" hidden>
-              <p>Sirf jab aapka item successfully bik jaata hai. Koi listing ya registration fee nahi hai.</p>
+              <p>Sirf jab aapka item successfully bik jaata hai. Koi upfront listing ya registration fee nahi hai.</p>
             </div>
           </div>
 
           <div class="faq-item">
-            <button class="faq-trigger" aria-expanded="false">
-              <span>Sample items real hain kya?</span>
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Kya yeh 12 listings real hain?</span>
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-panel" hidden>
-              <p>Abhi dikhaye gaye 12 items placeholder <strong>sample data</strong> hain jo <code>items.json</code> se load hote hain. Launch se pehle inhe verified seller lots se replace kiya jaata hai.</p>
+              <p>Nahi, yeh 12 items placeholder <strong>sample data</strong> hain jo <code>items.json</code> se load hote hain. Live hone par inhe real verified seller lots se replace kiya jayega.</p>
             </div>
           </div>
         </div>
@@ -387,11 +406,11 @@
     <div class="container footer-inner">
       <div>
         <strong>OfficeExit</strong>
-        <p>Commission-based office liquidation marketplace. Static site &mdash; sample data &amp; zero backend storage.</p>
+        <p>Commission-only office liquidation marketplace. Static site, sample data, zero server storage.</p>
       </div>
       <div class="footer-links">
-        <a href="#browse">Browse</a>
-        <a href="#sell">List Items</a>
+        <a href="#browse">Deals</a>
+        <a href="#sell">List items</a>
         <a href="#trust">Commission</a>
         <a href="#faq">FAQ</a>
       </div>

@@ -18,7 +18,8 @@ function formatINR(amount) {
 // 1. Sync commission percentage across UI and transparency table
 (function syncCommissionUI() {
   document.querySelectorAll(".js-commission-label").forEach((el) => {
-    el.textContent = `${CONFIG.COMMISSION_PERCENT}%`;
+    const suffix = el.closest("dd") ? " on sale" : "";
+    el.textContent = `${CONFIG.COMMISSION_PERCENT}%${suffix}`;
   });
 
   const sampleSaleValues = [25000, 100000, 300000];
@@ -63,41 +64,41 @@ function formatINR(amount) {
     tags.forEach((tag, idx) => {
       window.setTimeout(() => {
         tag.classList.add("is-sold");
-      }, 1100 + idx * 550);
+      }, 950 + idx * 500);
     });
   }
 
   cycleTags();
-  window.setInterval(cycleTags, 5200);
+  window.setInterval(cycleTags, 5000);
 })();
 
-// 3. Category SVG illustrations (lightweight, offline-safe, crisp)
+// 3. Category SVG illustrations (lightweight, crisp, zero external assets)
 function getCategoryGraphic(category) {
   if (category === "Laptops & Tech") {
     return `<svg viewBox="0 0 120 120" aria-hidden="true">
-      <rect x="20" y="24" width="80" height="52" rx="8" fill="#fff" stroke="#1c1917" stroke-width="4"/>
-      <rect x="28" y="32" width="64" height="36" rx="4" fill="#ffedd5"/>
-      <path d="M10 82h100l-8 14H18l-8-14z" fill="#df4f1a"/>
+      <rect x="20" y="24" width="80" height="52" rx="6" fill="#fff" stroke="#171513" stroke-width="3.5"/>
+      <rect x="28" y="32" width="64" height="36" rx="3" fill="#ffedd5"/>
+      <path d="M10 82h100l-8 14H18l-8-14z" fill="#d9480f"/>
     </svg>`;
   }
   if (category === "Storage & Inventory") {
     return `<svg viewBox="0 0 120 120" aria-hidden="true">
-      <rect x="22" y="20" width="76" height="80" rx="8" fill="#fde68a" stroke="#92400e" stroke-width="4"/>
-      <line x1="22" y1="47" x2="98" y2="47" stroke="#92400e" stroke-width="4"/>
-      <line x1="22" y1="73" x2="98" y2="73" stroke="#92400e" stroke-width="4"/>
-      <rect x="48" y="30" width="24" height="7" rx="3" fill="#df4f1a"/>
-      <rect x="48" y="56" width="24" height="7" rx="3" fill="#df4f1a"/>
+      <rect x="22" y="20" width="76" height="80" rx="6" fill="#fde68a" stroke="#92400e" stroke-width="3.5"/>
+      <line x1="22" y1="47" x2="98" y2="47" stroke="#92400e" stroke-width="3.5"/>
+      <line x1="22" y1="73" x2="98" y2="73" stroke="#92400e" stroke-width="3.5"/>
+      <rect x="48" y="30" width="24" height="7" rx="2" fill="#d9480f"/>
+      <rect x="48" y="56" width="24" height="7" rx="2" fill="#d9480f"/>
     </svg>`;
   }
   return `<svg viewBox="0 0 120 120" aria-hidden="true">
-    <rect x="34" y="18" width="52" height="44" rx="10" fill="#fed7aa" stroke="#df4f1a" stroke-width="4"/>
-    <rect x="28" y="66" width="64" height="14" rx="6" fill="#df4f1a"/>
-    <line x1="60" y1="80" x2="60" y2="100" stroke="#1c1917" stroke-width="5"/>
-    <line x1="36" y1="100" x2="84" y2="100" stroke="#1c1917" stroke-width="5" stroke-linecap="round"/>
+    <rect x="34" y="18" width="52" height="44" rx="8" fill="#fed7aa" stroke="#d9480f" stroke-width="3.5"/>
+    <rect x="28" y="66" width="64" height="14" rx="5" fill="#d9480f"/>
+    <line x1="60" y1="80" x2="60" y2="100" stroke="#171513" stroke-width="4.5"/>
+    <line x1="36" y1="100" x2="84" y2="100" stroke="#171513" stroke-width="4.5" stroke-linecap="round"/>
   </svg>`;
 }
 
-// 4. Load items.json with skeleton loader + filters + search
+// 4. Load items.json with skeleton loader + filters + search + reset empty state
 (function initBrowseGrid() {
   const grid = document.getElementById("items-grid");
   const countEl = document.getElementById("results-count");
@@ -121,6 +122,14 @@ function getCategoryGraphic(category) {
     return true;
   }
 
+  function resetFilters() {
+    searchInput.value = "";
+    categoryFilter.value = "all";
+    cityFilter.value = "all";
+    priceFilter.value = "all";
+    renderItems();
+  }
+
   function renderItems() {
     const query = searchInput.value.trim().toLowerCase();
     const cat = categoryFilter.value;
@@ -139,20 +148,23 @@ function getCategoryGraphic(category) {
       return textMatch && catMatch && cityMatch && priceMatch;
     });
 
-    countEl.textContent = `${filtered.length} of ${allItems.length} sample items shown`;
+    countEl.textContent = `${filtered.length} of ${allItems.length} sample items`;
 
     if (filtered.length === 0) {
       grid.innerHTML = `<div class="empty-state">
         <h3>No matching sample items</h3>
-        <p>Try clearing one of the filters or searching a different keyword.</p>
+        <p>Clear your filters or search keyword to view all 12 sample listings.</p>
+        <button type="button" id="reset-filters-btn" class="btn btn-secondary">Reset filters</button>
       </div>`;
+      const resetBtn = document.getElementById("reset-filters-btn");
+      if (resetBtn) resetBtn.addEventListener("click", resetFilters);
       return;
     }
 
     grid.innerHTML = filtered
       .map((item, idx) => {
         const msg = `Hi OfficeExit! I'm interested in "${item.title}" (${item.city}, ${formatINR(item.price)} ${item.unit}) [sample data inquiry].`;
-        const delay = prefersReducedMotion ? 0 : idx * 45;
+        const delay = prefersReducedMotion ? 0 : Math.min(idx, 5) * 35;
         return `<article class="item-card" style="animation-delay: ${delay}ms">
           <div class="item-media">
             <span class="badge-sample">${item.tag}</span>
@@ -186,14 +198,13 @@ function getCategoryGraphic(category) {
     })
     .then((data) => {
       allItems = data.items || [];
-      const delay = prefersReducedMotion ? 0 : 280;
-      window.setTimeout(renderItems, delay);
+      window.setTimeout(renderItems, prefersReducedMotion ? 0 : 220);
     })
     .catch(() => {
       countEl.textContent = "Could not load items.json";
       grid.innerHTML = `<div class="empty-state">
-        <h3>Run via local HTTP server or GitHub Pages</h3>
-        <p>Browsers block <code>fetch("items.json")</code> on <code>file://</code> URLs. Serve the folder over HTTP to preview sample listings.</p>
+        <h3>Run via HTTP server or GitHub Pages</h3>
+        <p>Serve this folder over HTTP so <code>items.json</code> can load.</p>
       </div>`;
     });
 
@@ -203,7 +214,7 @@ function getCategoryGraphic(category) {
   });
 })();
 
-// 5. Seller Form: Multi-photo drag-drop preview + WhatsApp/Email formatter
+// 5. Seller Form: Multi-photo drag-drop preview with remove + WhatsApp/Email formatter
 (function initSellerForm() {
   const dropzone = document.getElementById("photo-dropzone");
   const fileInput = document.getElementById("photo-input");
@@ -218,10 +229,9 @@ function getCategoryGraphic(category) {
 
   let selectedFiles = [];
 
-  function renderPreviews(files) {
-    selectedFiles = Array.from(files).filter((f) => f.type.startsWith("image/")).slice(0, 8);
+  function drawPreviews() {
     previews.innerHTML = "";
-    selectedFiles.forEach((file) => {
+    selectedFiles.forEach((file, idx) => {
       const url = URL.createObjectURL(file);
       const wrap = document.createElement("div");
       wrap.className = "preview-thumb";
@@ -229,9 +239,27 @@ function getCategoryGraphic(category) {
       img.src = url;
       img.alt = file.name;
       img.onload = () => URL.revokeObjectURL(url);
+
+      const removeBtn = document.createElement("button");
+      removeBtn.type = "button";
+      removeBtn.className = "preview-remove";
+      removeBtn.setAttribute("aria-label", `Remove ${file.name}`);
+      removeBtn.textContent = "×";
+      removeBtn.addEventListener("click", () => {
+        selectedFiles.splice(idx, 1);
+        drawPreviews();
+      });
+
       wrap.appendChild(img);
+      wrap.appendChild(removeBtn);
       previews.appendChild(wrap);
     });
+  }
+
+  function addFiles(files) {
+    const incoming = Array.from(files).filter((f) => f.type.startsWith("image/"));
+    selectedFiles = selectedFiles.concat(incoming).slice(0, 8);
+    drawPreviews();
   }
 
   dropzone.addEventListener("click", () => fileInput.click());
@@ -242,7 +270,7 @@ function getCategoryGraphic(category) {
     }
   });
 
-  fileInput.addEventListener("change", () => renderPreviews(fileInput.files));
+  fileInput.addEventListener("change", () => addFiles(fileInput.files));
 
   dropzone.addEventListener("dragover", (e) => {
     e.preventDefault();
@@ -252,7 +280,7 @@ function getCategoryGraphic(category) {
   dropzone.addEventListener("drop", (e) => {
     e.preventDefault();
     dropzone.classList.remove("is-dragover");
-    renderPreviews(e.dataTransfer.files);
+    addFiles(e.dataTransfer.files);
   });
 
   form.addEventListener("submit", (e) => {
@@ -267,7 +295,7 @@ function getCategoryGraphic(category) {
     const contact = form.contact.value.trim();
 
     if (!itemName || !qty || !price || !address || !contact) {
-      errorEl.textContent = "Please complete all required listing fields.";
+      errorEl.textContent = "Please fill in item name, quantity, asking price, address, and contact.";
       errorEl.hidden = false;
       return;
     }
@@ -285,7 +313,7 @@ function getCategoryGraphic(category) {
       `• Pickup Location: ${address}`,
       `• Seller Contact: ${contact}`,
       `• Photos: ${photoNote}`,
-      `• Agreed Commission: ${CONFIG.COMMISSION_PERCENT}% on sale`,
+      `• Commission on Sale: ${CONFIG.COMMISSION_PERCENT}%`,
     ].join("\n");
 
     msgPre.textContent = message;
@@ -299,9 +327,9 @@ function getCategoryGraphic(category) {
   copyBtn.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(msgPre.textContent);
-      copyBtn.textContent = "Copied!";
+      copyBtn.textContent = "Copied";
       window.setTimeout(() => {
-        copyBtn.textContent = "Copy Text";
+        copyBtn.textContent = "Copy text";
       }, 1800);
     } catch {
       copyBtn.textContent = "Select text above to copy";
@@ -309,25 +337,8 @@ function getCategoryGraphic(category) {
   });
 })();
 
-// 6. Scroll reveal + FAQ accordion
-(function initExtras() {
-  const reveals = document.querySelectorAll(".reveal");
-  if (prefersReducedMotion || !("IntersectionObserver" in window)) {
-    reveals.forEach((el) => el.classList.add("is-visible"));
-  } else {
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-visible");
-          obs.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.14 }
-    );
-    reveals.forEach((el) => obs.observe(el));
-  }
-
+// 6. FAQ Accordion
+(function initFaq() {
   const triggers = document.querySelectorAll(".faq-trigger");
   triggers.forEach((btn) => {
     btn.addEventListener("click", () => {
